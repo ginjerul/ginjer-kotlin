@@ -7,7 +7,7 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 
 // plugin versioning
-val VERSION = "2.3.0-Beta2" // kotlin version
+val VERSION = "2.3.21" // kotlin version
 
 // base of output jar name, full jar will be "kotlin-runtime-jvm{VERSION}-{MINECRAFT_VERSION}.jar"
 val OUTPUT_JAR_NAME = "kotlin-runtime"
@@ -32,8 +32,8 @@ tasks.named("startShadowScripts") {
 
 plugins {
     // Apply the Kotlin JVM plugin to add support for Kotlin.
-    id("org.jetbrains.kotlin.jvm") version "2.3.0-Beta2"
-    id("com.gradleup.shadow") version "9.2.2"
+    id("org.jetbrains.kotlin.jvm") version "2.3.21"
+    id("com.gradleup.shadow") version "9.3.0"
     // maven() // no longer needed in gradle 7
 
     // Apply the application plugin to add support for building a CLI application.
@@ -41,9 +41,7 @@ plugins {
 }
 
 repositories {
-    // Use jcenter for resolving dependencies.
-    // You can declare any Maven/Ivy/file repository here.
-    jcenter()
+    mavenCentral()
 
     // paper
     maven {
@@ -53,7 +51,23 @@ repositories {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25)) // Minecraft 26.x needs Java 25
+    }
+    // but emit Java 21 classes, so the same jar also runs on Minecraft 1.21 servers
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
+}
+
+// paper-api 26.x is published for Java 25 only; it is just compiled against, never bundled
+configurations.compileClasspath {
+    attributes {
+        attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
     }
 }
 
@@ -74,7 +88,7 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     configurations["resolvableImplementation"]("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 
-    compileOnly("io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.2.build.135-stable")
 
     // optionally add kotlin-reflect api
     if ( project.hasProperty("reflect") === true ) {

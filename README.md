@@ -1,10 +1,10 @@
 # Spigot Minecraft server plugin for kotlin runtime
 
-- kotlin version: 2.3.0-Beta2
-- jvm target: java 21
-- available minecraft versions: 1.21.10
+- kotlin version: 2.3.21
+- jvm target: java 21 (building needs a java 25 jdk)
+- available minecraft versions: 1.21 and 26.2 (one jar for both)
 
-Build for Minecraft 1.21.10
+Build
 ```
 ./gradlew build
 ```
