@@ -21,7 +21,7 @@ jobs:
           chmod +x gradlew
           ./gradlew clean build
           ./gradlew build -P reflect
-      - if: github.event_name == 'push'
+      - if: github.event_name != 'pull_request'
         id: get_version
         run: |
           VERSION=""
@@ -35,7 +35,7 @@ jobs:
           echo "Detected version: $VERSION"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
-      - if: github.event_name == 'push'
+      - if: github.event_name != 'pull_request'
         id: check_release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -47,7 +47,7 @@ jobs:
             echo "exists=false" >> $GITHUB_OUTPUT
           fi
 
-      - if: github.event_name == 'push' && steps.check_release.outputs.exists == 'false'
+      - if: github.event_name != 'pull_request' && steps.check_release.outputs.exists == 'false'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.get_version.outputs.version }}
