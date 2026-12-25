@@ -7,7 +7,7 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 
 // plugin versioning
-val VERSION = "2.3.21" // kotlin version
+val VERSION = "2.3.21-1" // kotlin version, then -1, -2... for changes to this plugin only
 
 // base of output jar name, full jar will be "kotlin-runtime-jvm{VERSION}-{MINECRAFT_VERSION}.jar"
 val OUTPUT_JAR_NAME = "kotlin-runtime"
